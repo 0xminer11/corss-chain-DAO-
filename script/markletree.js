@@ -197,7 +197,7 @@ async function generateMerkleRootForProposal(proposalId) {
         proofs[voter.address] = { power: voter.power, proof: tree.getHexProof(leaf) };
     }
     
-    const proofsFile = `proposal_${proposalId}_proofs.json`;
+    const proofsFile = `proposals/proposal_${proposalId}_proofs.json`;
     fs.writeFileSync(proofsFile, JSON.stringify(proofs, null, 2));
     console.log(`  > Proofs for ${Object.keys(proofs).length} voters saved to ${proofsFile}`);
     console.log("\n--- Merkle Proof Generation Complete ---");
@@ -279,7 +279,7 @@ async function signAndCastVote(support) {
         throw new Error(`Proposal ${proposalId} was not initialized on Chain B in time.`);
     }
     
-    const proofFile = `proposal_${proposalId}_proofs.json`;
+    const proofFile = `proposals/proposal_${proposalId}_proofs.json`;
     if (!fs.existsSync(proofFile)) throw new Error(`Proof file not found: ${proofFile}. Run 'generate-merkle'.`);
     const proofs = JSON.parse(fs.readFileSync(proofFile));
     const voterInfo = proofs[voterAddress];

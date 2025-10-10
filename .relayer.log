@@ -7,5 +7,5 @@ Relayer is configured with the following addresses:
 NOTE: If these addresses do not match the ones deployed by your script, the relayer will not work.
 
 Listening for events on both chains...
-[Chain A] Detected ProposalCreated #16 with endTime 1760188790
-  > Initialized on Chain B. Tx: 0xfae66e7a745f35b9562e203cf5eecaaffe8013f41eb55f256af425bf32dc95ac
+[Chain A] Detected ProposalCreated #17 with endTime 1760190826
+  > Initialized on Chain B. Tx: 0x5df428110ea3f907d47b081afc0c8a880003bcb86f1948a74b461f2fd16a05cb
