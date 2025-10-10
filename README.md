@@ -20,9 +20,9 @@
 VoteVerifier.sol: A gas-efficient contract designed to verify EIP-712 signatures and Merkle proofs for off-chain votes. It tallies votes and, upon success, emits an event for a relayer to pick up.
 
 #### Off-Chain Services
-* Scripts (scripts.js): A suite of off-chain scripts is required to generate snapshots, build Merkle trees, and relay messages between the two chains.
+* Scripts (merkletree.js): A suite of off-chain scripts is required to generate snapshots, build Merkle trees, and relay messages between the two chains.
 
-* Deployment Script (Deploy.s.sol): A Foundry script to deploy and configure all smart contracts across both chains.
+* Deployment Script (deployContracts.s.sol): A Foundry script to deploy and configure all smart contracts across both chains.
 
 ### The Governance Flow
 The governance process is designed to be secure and decentralized, minimizing reliance on any single party and reducing costs for voters.
