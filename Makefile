@@ -1,4 +1,3 @@
-# Makefile for the Senior EVM Challenge Demo
 
 # =================================================================================================
 # VARIABLES
@@ -116,7 +115,7 @@ TARGET_VALUE=0; \
 
 
 	# 7. Execute the proposal on Chain A
-	echo "\n[STEP 9] Executing the passed proposal on Chain A..."; \
+	echo "\n[STEP 8] Executing the passed proposal on Chain A..."; \
 	TARGET_VALUE=0; \
 	TARGET_DATA=$$(cast calldata "executeWithValue(string)" "hello governance"); \
 	ACTION_DATA_HASH=$$(node script/markletree.js calculate-hash ${TARGET_ADDR} $$TARGET_VALUE $$TARGET_DATA); \
