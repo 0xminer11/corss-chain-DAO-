@@ -1,0 +1,11 @@
+--- Starting Cross-Chain Relayer Bot ---
+Relayer is configured with the following addresses:
+  > Listening for proposals on Publisher (Chain A): 0xb9bEECD1A582768711dE1EE7B0A1d582D9d72a6C
+  > Will authorize proposals on Executor (Chain A): 0x8A93d247134d91e0de6f96547cB0204e5BE8e5D8
+  > Will initialize proposals on Verifier (Chain B): 0xDC11f7E700A4c898AE5CAddB1082cFfa76512aDD
+
+NOTE: If these addresses do not match the ones deployed by your script, the relayer will not work.
+
+Listening for events on both chains...
+[Chain A] Detected ProposalCreated #15 with endTime 1760187463
+  > Initialized on Chain B. Tx: 0x16b13b1f88067e89485016721ba4af289e6ae0c1d879d737d71d05a433829f32

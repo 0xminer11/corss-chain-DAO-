@@ -10,7 +10,10 @@ import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
 // A minimal mock ERC20 for setup
 contract MockERC20 is ERC20 {
-    constructor() ERC20("Mock", "M") {}
+    constructor() ERC20("Mock", "M") {
+        _mint(msg.sender, 10000 * 1e18);
+    }
+    function mint(address to, uint256 amount) external { _mint(to, amount); }
 }
 
 /**

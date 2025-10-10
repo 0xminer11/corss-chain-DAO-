@@ -1,0 +1,43 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  ---
+  Deploying contracts with the account: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  ---
+    -> Asset deployed to: 0x5081a39b8A5f0E35a8D959395a630b68B74Dd30f
+    -> StakingToken deployed to: 0x1fA02b2d6A771842690194Cf62D91bdd92BfE28d
+    -> WithdrawalNFT deployed to: 0xdbC43Ba45381e02825b14322cDdd15eC4B3164E6
+    -> StakingVault deployed to: 0x04C89607413713Ec9775E14b954286519d836FEf
+    -> GovernanceRootPublisher deployed to: 0x4C4a2f8c81640e47606d3fd77B353E87Ba015584
+    -> GovernanceExecutor deployed to: 0x21dF544947ba3E8b3c32561399E88B52Dc8b2823
+    -> StakingToken Contract Ownership transferred to  0x04C89607413713Ec9775E14b954286519d836FEf
+    -> WithdrawalNFT Contract Ownership transferred to  0x04C89607413713Ec9775E14b954286519d836FEf
+    -> VoteVerifier deployed to: 0xDC11f7E700A4c898AE5CAddB1082cFfa76512aDD
+  
+ deployment complete.
+  ---
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 1.001766692 gwei
+
+Estimated total gas used for script: 12093467
+
+Estimated amount required: 0.012114832431401164 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/naveenarali/Desktop/MyProject/bima/new/cross-chain-dao/broadcast/deployContracts.s.sol/31337/run-latest.json
+
+Sensitive values saved to: /Users/naveenarali/Desktop/MyProject/bima/new/cross-chain-dao/cache/deployContracts.s.sol/31337/run-latest.json
+

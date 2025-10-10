@@ -59,4 +59,12 @@ contract GovernanceRootPublisher is Ownable {
         );
         return proposalId;
     }
+
+    function getProposal(uint256 proposalId) external view returns (Proposal memory) {
+        return proposals[proposalId];
+    }
+
+    function getLatestProposalId() external view returns (uint256) {
+        return proposalCounter;
+    }
 }

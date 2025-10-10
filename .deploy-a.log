@@ -1,0 +1,57 @@
+Compiling 3 files with Solc 0.8.28
+Solc 0.8.28 finished in 1.27s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/GovernanceRootPublisher.t.sol:59:13:
+   |
+59 |             uint256 snapshotBlock,
+   |             ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/GovernanceRootPublisher.t.sol:60:13:
+   |
+60 |             uint256 snapshotExchangeRate, 
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Script ran successfully.
+
+== Logs ==
+  ---
+  Deploying contracts with the account: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  ---
+    -> Asset deployed to: 0x38a024C0b412B9d1db8BC398140D00F5Af3093D4
+    -> StakingToken deployed to: 0x5fc748f1FEb28d7b76fa1c6B07D8ba2d5535177c
+    -> WithdrawalNFT deployed to: 0xB82008565FdC7e44609fA118A4a681E92581e680
+    -> StakingVault deployed to: 0x2a810409872AfC346F9B5b26571Fd6eC42EA4849
+    -> GovernanceRootPublisher deployed to: 0xb9bEECD1A582768711dE1EE7B0A1d582D9d72a6C
+    -> GovernanceExecutor deployed to: 0x8A93d247134d91e0de6f96547cB0204e5BE8e5D8
+    -> StakingToken Contract Ownership transferred to  0x2a810409872AfC346F9B5b26571Fd6eC42EA4849
+    -> WithdrawalNFT Contract Ownership transferred to  0x2a810409872AfC346F9B5b26571Fd6eC42EA4849
+    -> VoteVerifier deployed to: 0xd6e1afe5cA8D00A2EFC01B89997abE2De47fdfAf
+  
+ deployment complete.
+  ---
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated gas price: 0.000000017 gwei
+
+Estimated total gas used for script: 12093452
+
+Estimated amount required: 0.000000000205588684 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /Users/naveenarali/Desktop/MyProject/bima/new/cross-chain-dao/broadcast/deployContracts.s.sol/31337/run-latest.json
+
+Sensitive values saved to: /Users/naveenarali/Desktop/MyProject/bima/new/cross-chain-dao/cache/deployContracts.s.sol/31337/run-latest.json
+

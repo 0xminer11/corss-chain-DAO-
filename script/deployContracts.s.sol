@@ -31,11 +31,6 @@ contract DeployScript is Script {
 
         vm.startBroadcast(deployerPrivateKey);
 
-        /*
-        ////////////////////////////////////////////////////////////////////////////
-        //                         DEPLOY CHAIN A CONTRACTS                         //
-        ////////////////////////////////////////////////////////////////////////////
-        */
         MockERC20 asset = new MockERC20();
         console.log("  -> Asset deployed to:", address(asset));
 
@@ -62,7 +57,7 @@ contract DeployScript is Script {
 
 
         // The deployer is assumed to be the trusted relayer for initialization.
-        VoteVerifier verifier = new VoteVerifier("Verfier","VFR");
+        VoteVerifier verifier = new VoteVerifier();
         console.log("  -> VoteVerifier deployed to:", address(verifier));
         console.log("\n deployment complete.");
         console.log("---");

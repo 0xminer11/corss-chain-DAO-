@@ -11,6 +11,15 @@ interface IGovernanceRootPublisher {
         uint256 endTime;
     }
 
+    event ProposalCreated(
+        uint256 indexed proposalId,
+        bytes32 powerMerkleRoot,
+        bytes32 indexed actionDataHash,
+        uint256 snapshotBlock,
+        uint256 snapshotExchangeRate,
+        uint256 endTime
+    );
+
     function proposalCounter() external view returns (uint256);
 
     function proposals(uint256 proposalId) external view returns (Proposal memory);
