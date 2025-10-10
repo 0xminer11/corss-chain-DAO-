@@ -62,6 +62,45 @@ forge test -vvv
 ```
 The -vvv flag provides detailed output for each test case.
 
+Output:
+```
+Ran 2 tests for test/GovernanceRootPublisher.t.sol:GovernanceRootPublisherTest
+[PASS] test_Fail_ProposeZeroDuration() (gas: 14912)
+[PASS] test_Propose_StateCheck() (gas: 145555)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 7.06ms (2.91ms CPU time)
+
+Ran 4 tests for test/GovernanceExecutor.t.sol:GovernanceExecutorTest
+[PASS] test_AuthorizeAndExecute() (gas: 50826)
+[PASS] test_Fail_AuthorizeNotOwner() (gas: 14033)
+[PASS] test_Fail_ExecuteTwice() (gas: 42953)
+[PASS] test_Fail_ExecuteUnauthorized() (gas: 18403)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 7.58ms (4.15ms CPU time)
+
+Ran 4 tests for test/StakingToken.t.sol:StakingTokenTest
+[PASS] test_Fail_StakingToken_BurnNotOwner() (gas: 123097)
+[PASS] test_Fail_StakingToken_MintNotOwner() (gas: 23973)
+[PASS] test_StakingToken_InitialState() (gas: 28266)
+[PASS] test_StakingToken_OnlyVaultCanMintAndBurn() (gas: 230102)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 8.39ms (4.47ms CPU time)
+
+Ran 11 tests for test/StakingVault.t.sol:testStakingVault
+[PASS] test_AppreciatingLST_WithRewards() (gas: 203346)
+[PASS] test_AuthorizeAndExecute() (gas: 49000)
+[PASS] test_Fail_ClaimNotOwner() (gas: 234126)
+[PASS] test_Fail_DepositZero() (gas: 17743)
+[PASS] test_Fail_ExecuteTwice() (gas: 40453)
+[PASS] test_Fail_ExecuteUnauthorized() (gas: 18440)
+[PASS] test_Fail_ProposeZeroDuration() (gas: 14935)
+[PASS] test_FirstDeposit() (gas: 119291)
+[PASS] test_InitialState() (gas: 21870)
+[PASS] test_Propose_StateCheck() (gas: 145526)
+[PASS] test_WithdrawalLifecycle() (gas: 251560)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 8.42ms (3.80ms CPU time)
+
+Ran 4 test suites in 264.35ms (31.44ms CPU time): 21 tests passed, 0 failed, 0 skipped (21 total tests)
+
+
+```
 ##### Deployment
 The project includes a robust deployment script.
 
