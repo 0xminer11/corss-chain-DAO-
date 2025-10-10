@@ -1,4 +1,4 @@
-### Liquid Staking & Cross-Chain Governance
+### Liquid Staking + Off-Chain Voting + Cross-Chain Execution
   This project implements a sophisticated, multi-component protocol spanning two EVM chains. It features a liquid staking vault with a shares-based model and a unique cross-chain governance system that leverages off-chain EIP-712 signatures and on-chain Merkle proof verification.
 
 #### Architectural Overview
@@ -80,11 +80,80 @@ You will need to run the script twice, once for each chain.
 
 For Chain A:
 ```
-forge script script/Deploy.s.sol:DeployScript --rpc-url $RPC_URL_CHAIN_A --broadcast --verify
+forge script script/deployContracts.s.sol --rpc-url $RPC_URL_CHAIN_A --broadcast --verify
 ```
+
 For Chain B:
 (Note: You would typically comment out the Chain A deployment logic in the script before running this)
 ```
-forge script script/Deploy.s.sol:DeployScript --rpc-url $RPC_URL_CHAIN_B --broadcast --verify
+forge script script/deployContracts.s.sol --rpc-url $RPC_URL_CHAIN_B --broadcast --verify
 ```
 The --broadcast flag will send the transactions to the network, and --verify will attempt to verify the contracts on Etherscan if configured.
+
+# demo script showing end-to-end flow on local Hardhat/Anvil forks.
+
+### This project includes a Makefile that automates the entire setup and demonstration process.
+
+#### Step 1: Installation
+First, install all the necessary Foundry and Node.js dependencies.
+
+```
+make install
+```
+
+* What it does: This command runs forge install to download the required Solidity libraries (like OpenZeppelin) and npm install to download the JavaScript libraries (like ethers.js).
+
+Step 2: Running the Anvil Networks
+
+```
+make start 
+```
+
+This command start Two local blockchains (anvil) are started in the background:
+
+Chain A (Stake Chain) on http://127.0.0.1:8545
+
+Chain B (Verify Chain) on http://127.0.0.1:9545
+
+
+Step 3 : Depoly the Contracts 
+
+```
+make deploy 
+```
+ The smart contracts are deployed to both chains using the deployContracts.s.sol script.
+
+ Step 4 
+Update the smart contract  address to MakeFile and script/markletree.js
+ 
+Step 5 : Start the demo
+```
+make demo 
+
+```
+
+This command will run These functionalities
+
+* [STEP 1] Start Relayer: The run-relayer script is started in the background. This bot listens for on-chain events and relays messages between the two chains.
+
+* [STEP 3] Mint Assets: The script calls the mint function on the MockERC20 contract to give the designated VOTER_ADDRESS some tokens to participate in governance.
+
+* [STEP 4] Deposit Assets: The voter first approves the StakingVault to spend their assets and then calls deposit. This action gives the user voting power for the upcoming proposal.
+
+* [STEP 5] Create Proposal:
+
+    *    The script calculates a REAL Merkle root for the current set of voters using generate-merkle-root.
+    * It then creates a proposal on Chain A by calling the propose function with this real Merkle root and a predefined action hash.
+    * The relayer detects this and initializes the proposal on Chain B.
+
+*   [STEP 6] Cast Vote: The sign-and-cast-vote script is run. It generates a valid EIP-712 signature for a "for" vote and submits it, along with a Merkle proof, to the VoteVerifier contract on Chain B.
+
+* [STEP 7 & 9] Authorize and Execute:
+
+    * The relayer detects that the proposal has passed on Chain B and calls authorizeProposal on Chain A.
+    * Finally, the script calls the execute function on Chain A, which successfully runs the action defined in the proposal
+
+
+
+#### Note: I have added the logs of this demo in output-log.txt
+
